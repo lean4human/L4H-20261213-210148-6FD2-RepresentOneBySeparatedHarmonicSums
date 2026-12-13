@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-210148-6FD2-RepresentOneBySeparatedHarmonicSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ed06df626cf4042b41041dc44215f684b763a25696dc6c851f6c9eec02f9153e",
+      "source": {
+        "revision": "4f181ee3fe90cda3867aaf67391219faf0bc762d",
+        "path": "README.md",
+        "sha256": "31c15812a9df7e919af8edfa6b5530627692e641d266205f7841391e55c84041",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős Problems, Problem 289, main question in the separated-interval formulation. Original interval-sum question in Erdős and Graham (1980), printed page 34.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the interval-sum question. T. F. Bloom’s list records the separated formulation, discussed by Vjekoslav Kovač, who proved the literal version. Johan Land and Yuren Tang gave stronger affirmative results. Stijn Cambie, Johan Land and Yuren Tang provided a further proof and Lean formalization. The LEAP agent produced an independent Lean proof linked by Formal Conjectures."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that, for every sufficiently large integer $k$, there are exactly $k$ pairwise disjoint, nonadjacent finite intervals $I_1,\\ldots,I_k$ of positive integers, each containing at least two integers, such that\n$$\n\\sum_{i=1}^{k}\\sum_{n\\in I_i}\\frac{1}{n}=1?\n$$",
+          "title": "Erdős Problem 289 on representing one by separated harmonic sums",
+          "value": "The target makes the separation and exact interval count explicit. A proof certifies that every sufficiently large number of maximal consecutive blocks can occur in a unit-fraction representation of one."
+        },
+        "zh": {
+          "statement": "是否对每个充分大的整数 $k$，都存在恰好 $k$ 个两两不相交且不相邻的有限正整数区间 $I_1,\\ldots,I_k$，每个区间都至少含两个整数，并且\n$$\n\\sum_{i=1}^{k}\\sum_{n\\in I_i}\\frac{1}{n}=1?\n$$",
+          "title": "用彼此分隔的调和和表示一（埃尔德什第 289 题）",
+          "value": "目标明确记录了区间的分隔条件和精确段数。证明将验证，在和为一的单位分数表示中，极大连续分母段的数目可以取每个充分大的整数。"
+        }
+      }
+    }
+  }
 }

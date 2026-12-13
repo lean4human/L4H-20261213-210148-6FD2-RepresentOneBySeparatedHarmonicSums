@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ed06df626cf4042b41041dc44215f684b763a25696dc6c851f6c9eec02f9153e",
-      "source": {
-        "revision": "6ce2437db9e0fd6f9907b4e5caa4744973212e71",
-        "path": "README.md",
-        "sha256": "9449590bd385112c0e7bac20f828f3ffedaa815e16ae709b7a83290fdbcaf4b5",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Erdős Problems, Problem 289, main question in the separated-interval formulation. Original interval-sum question in Erdős and Graham (1980), printed page 34.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the interval-sum question. T. F. Bloom’s list records the separated formulation, discussed by Vjekoslav Kovač, who proved the literal version. Johan Land and Yuren Tang gave stronger affirmative results. Stijn Cambie, Johan Land and Yuren Tang provided a further proof and Lean formalization. The LEAP agent produced an independent Lean proof linked by Formal Conjectures."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that, for every sufficiently large integer $k$, there are exactly $k$ pairwise disjoint, nonadjacent finite intervals $I_1,\\ldots,I_k$ of positive integers, each containing at least two integers, such that\n$$\n\\sum_{i=1}^{k}\\sum_{n\\in I_i}\\frac{1}{n}=1?\n$$",
@@ -36,7 +23,44 @@
           "title": "用彼此分隔的调和和表示一（埃尔德什第 289 题）",
           "value": "目标明确记录了区间的分隔条件和精确段数。证明将验证，在和为一的单位分数表示中，极大连续分母段的数目可以取每个充分大的整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "阈值本身包含于范围。长度二和一个遗漏整数都允许。相邻段、单点段及零分母均由明确不等式排除。",
+        "correspondence": {
+          "conclusion": "存在阈值，使每个达到阈值的段数都有恰好这么多分隔区间。各区间内所有整数的倒数在有理数中精确求和为一。",
+          "correspondence": "按下标取各段端点可从题面构造 Lean 见证。反向以闭区间解释端点对，用异下标分隔推出互异，并用全枚举求和保留精确段数和总和。",
+          "definitions": "题面的区间由正自然数端点决定，包含两端。Lean 用自然数端点对及 Finset.Icc，严格端点序确保至少两个分母。",
+          "hypotheses": "只在给定段数达到统一阈值后要求存在性。正端点、段长和对每个异下标对的严格间隔约束落在这次存在的同一区间族上。",
+          "reviewer": "site-review-Lx96lVNnHJew_Gg09t-XDKzzJyFizQgv1Em6PY6nsfY",
+          "scope": "目标对应 Bloom 的完整真假问。肯定方向证明整条段数尾段有见证。否定方向意味着任意阈值上仍有某个段数没有见证。现有外部完整成果均支持肯定方向。",
+          "source_statement": "所录为 T. F. Bloom《Erdős Problems》第 289 题主问题的分隔版。Erdős 与 Graham 1980 年著作印刷页 34 给出祖源，要求每段至少两项，未明列互异、不相交及不相邻。"
+        },
+        "dependencies": "冻结文件导入 Mathlib，用自然数、Fin、Finset.Icc 和有理数表述闭合命题。外部定理为后续解答依据，目标只使用这些数学对象定义。",
+        "domains": "段数、阈值、端点和分母均用自然数。段数至少达到阈值，所有区间端点都有明确范围，正性来自区间起点。求和运算在有理数中进行。",
+        "evidence": {
+          "audit_sha256": "9ef8dfc5bde8fcef1aabeb973a235ed01f4016c1aa0ee723ae37416306bf8d17",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5906caa5b934e0608adf68d9721f9638a071f877c763e1b3b28d8d9608bddfbd"
+        },
+        "nonvacuity": "每个自然数阈值以上有无限多段数。每个符合的见证都要同时实现精确段数、所有互相分隔及精确总和。",
+        "preparer": "site-publication-6ce2437db9e0fd6f9907b4e5caa4744973212e71",
+        "reviewer": "site-review-Lx96lVNnHJew_Gg09t-XDKzzJyFizQgv1Em6PY6nsfY",
+        "source_sha256": "9449590bd385112c0e7bac20f828f3ffedaa815e16ae709b7a83290fdbcaf4b5",
+        "target_digest": "ed06df626cf4042b41041dc44215f684b763a25696dc6c851f6c9eec02f9153e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős Problems, Problem 289, main question in the separated-interval formulation. Original interval-sum question in Erdős and Graham (1980), printed page 34.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the interval-sum question. T. F. Bloom’s list records the separated formulation, discussed by Vjekoslav Kovač, who proved the literal version. Johan Land and Yuren Tang gave stronger affirmative results. Stijn Cambie, Johan Land and Yuren Tang provided a further proof and Lean formalization. The LEAP agent produced an independent Lean proof linked by Formal Conjectures.",
+        "revision": "6ce2437db9e0fd6f9907b4e5caa4744973212e71",
+        "sha256": "9449590bd385112c0e7bac20f828f3ffedaa815e16ae709b7a83290fdbcaf4b5"
+      },
+      "state": "ready",
+      "target_digest": "ed06df626cf4042b41041dc44215f684b763a25696dc6c851f6c9eec02f9153e"
     }
   }
 }

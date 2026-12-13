@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "“For every sufficiently large $k$” means that a single threshold $k_0$ works for all integers $k\\ge k_0$.",
+      "id": "en-threshold",
+      "lean_fragment": "∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are exactly $k$ pairwise disjoint, nonadjacent finite intervals $I_1,\\ldots,I_k$",
+      "id": "en-count",
+      "lean_fragment": "∃ I : Fin k → ℕ × ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $I_i=[a_i,b_i]\\cap\\mathbb{Z}$ contains both endpoints, with $1\\le a_i<b_i$.",
+      "id": "en-bounds",
+      "lean_fragment": "(∀ i : Fin k, 0 < (I i).1 ∧ (I i).1 < (I i).2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct indices $i,j$, the separation condition is $b_i+1<a_j$ or $b_j+1<a_i$, so at least one integer is omitted between the intervals.",
+      "id": "en-separation",
+      "lean_fragment": "(∀ i j : Fin k, i ≠ j →\n      (I i).2 + 1 < (I j).1 ∨ (I j).2 + 1 < (I i).1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{k}\\sum_{n\\in I_i}\\frac{1}{n}=1?\n$$",
+      "id": "en-sum",
+      "lean_fragment": "Finset.sum Finset.univ (fun i : Fin k =>\n      Finset.sum (Finset.Icc (I i).1 (I i).2) (fun n : ℕ => (1 : ℚ) / (n : ℚ))) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "“每个充分大的 $k$”指存在统一阈值 $k_0$，使结论对所有满足 $k\\ge k_0$ 的整数成立。",
+      "id": "zh-threshold",
+      "lean_fragment": "∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "存在恰好 $k$ 个两两不相交且不相邻的有限正整数区间 $I_1,\\ldots,I_k$",
+      "id": "zh-count",
+      "lean_fragment": "∃ I : Fin k → ℕ × ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个区间 $I_i=[a_i,b_i]\\cap\\mathbb{Z}$ 都包含两个端点，且 $1\\le a_i<b_i$。",
+      "id": "zh-bounds",
+      "lean_fragment": "(∀ i : Fin k, 0 < (I i).1 ∧ (I i).1 < (I i).2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对不同下标 $i,j$，分隔条件为 $b_i+1<a_j$ 或 $b_j+1<a_i$，即两区间之间至少漏掉一个整数。",
+      "id": "zh-separation",
+      "lean_fragment": "(∀ i j : Fin k, i ≠ j →\n      (I i).2 + 1 < (I j).1 ∨ (I j).2 + 1 < (I i).1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{k}\\sum_{n\\in I_i}\\frac{1}{n}=1?\n$$",
+      "id": "zh-sum",
+      "lean_fragment": "Finset.sum Finset.univ (fun i : Fin k =>\n      Finset.sum (Finset.Icc (I i).1 (I i).2) (fun n : ℕ => (1 : ℚ) / (n : ℚ))) = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ce2437db9e0fd6f9907b4e5caa4744973212e71",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition fixes a common threshold, an exact count of separated closed intervals, and an exact rational sum. It gives Lean4Human a target for verifying the affirmative result.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the underlying question. T. F. Bloom’s list records the separated version discussed by Vjekoslav Kovač, who solved the literal book version. Johan Land and Yuren Tang gave individual proofs of the separated version. Stijn Cambie, Land and Tang gave a further proof and Lean formalization. The LEAP agent provided an independent Lean proof.",
+      "motivation": "Can one be written as a sum of unit fractions using exactly the prescribed number of consecutive blocks for every sufficiently large count? Each block contains at least two denominators, with an unused integer between neighboring blocks.",
+      "statement": "Is it true that, for every sufficiently large integer $k$, there are exactly $k$ pairwise disjoint, nonadjacent finite intervals $I_1,\\ldots,I_k$ of positive integers, each containing at least two integers, such that\n$$\n\\sum_{i=1}^{k}\\sum_{n\\in I_i}\\frac{1}{n}=1?\n$$",
+      "title": "Erdős Problem 289 on representing one by separated harmonic sums"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确了统一阈值、分隔闭区间的精确段数和有理数倒数和，为 Lean4Human 核验完整的肯定答案提供目标。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆提出原始问题。布卢姆的题表记录了维耶科斯拉夫·科瓦奇参与讨论的分隔版本，科瓦奇证明了按书面条件理解的版本。Johan Land、Yuren Tang 各自证明了分隔版，Stijn Cambie 又与两人合著给出进一步证明和 Lean 形式化。LEAP 智能体给出独立的 Lean 证明。",
+      "motivation": "把一写成单位分数之和时，分母能否恰好排成任意指定的充分多段？每段至少有两个连续分母，相邻两段之间至少留出一个整数。",
+      "statement": "是否对每个充分大的整数 $k$，都存在恰好 $k$ 个两两不相交且不相邻的有限正整数区间 $I_1,\\ldots,I_k$，每个区间都至少含两个整数，并且\n$$\n\\sum_{i=1}^{k}\\sum_{n\\in I_i}\\frac{1}{n}=1?\n$$",
+      "title": "用彼此分隔的调和和表示一（埃尔德什第 289 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-210148-6FD2-RepresentOneBySeparatedHarmonicSums",
+  "review_scope": {
+    "boundary_cases": "阈值本身包含于范围。长度二和一个遗漏整数都允许。相邻段、单点段及零分母均由明确不等式排除。",
+    "correspondence": {
+      "conclusion": "存在阈值，使每个达到阈值的段数都有恰好这么多分隔区间。各区间内所有整数的倒数在有理数中精确求和为一。",
+      "correspondence": "按下标取各段端点可从题面构造 Lean 见证。反向以闭区间解释端点对，用异下标分隔推出互异，并用全枚举求和保留精确段数和总和。",
+      "definitions": "题面的区间由正自然数端点决定，包含两端。Lean 用自然数端点对及 Finset.Icc，严格端点序确保至少两个分母。",
+      "hypotheses": "只在给定段数达到统一阈值后要求存在性。正端点、段长和对每个异下标对的严格间隔约束落在这次存在的同一区间族上。",
+      "reviewer": "site-review-Lx96lVNnHJew_Gg09t-XDKzzJyFizQgv1Em6PY6nsfY",
+      "scope": "目标对应 Bloom 的完整真假问。肯定方向证明整条段数尾段有见证。否定方向意味着任意阈值上仍有某个段数没有见证。现有外部完整成果均支持肯定方向。",
+      "source_statement": "所录为 T. F. Bloom《Erdős Problems》第 289 题主问题的分隔版。Erdős 与 Graham 1980 年著作印刷页 34 给出祖源，要求每段至少两项，未明列互异、不相交及不相邻。"
+    },
+    "dependencies": "冻结文件导入 Mathlib，用自然数、Fin、Finset.Icc 和有理数表述闭合命题。外部定理为后续解答依据，目标只使用这些数学对象定义。",
+    "domains": "段数、阈值、端点和分母均用自然数。段数至少达到阈值，所有区间端点都有明确范围，正性来自区间起点。求和运算在有理数中进行。",
+    "nonvacuity": "每个自然数阈值以上有无限多段数。每个符合的见证都要同时实现精确段数、所有互相分隔及精确总和。",
+    "preparer": "site-publication-6ce2437db9e0fd6f9907b4e5caa4744973212e71",
+    "reviewer": "site-review-Lx96lVNnHJew_Gg09t-XDKzzJyFizQgv1Em6PY6nsfY",
+    "source_sha256": "9449590bd385112c0e7bac20f828f3ffedaa815e16ae709b7a83290fdbcaf4b5",
+    "target_digest": "ed06df626cf4042b41041dc44215f684b763a25696dc6c851f6c9eec02f9153e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Erdős Problems, Problem 289, main question in the separated-interval formulation. Original interval-sum question in Erdős and Graham (1980), printed page 34.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham posed the interval-sum question. T. F. Bloom’s list records the separated formulation, discussed by Vjekoslav Kovač, who proved the literal version. Johan Land and Yuren Tang gave stronger affirmative results. Stijn Cambie, Johan Land and Yuren Tang provided a further proof and Lean formalization. The LEAP agent produced an independent Lean proof linked by Formal Conjectures.",
+    "revision": "6ce2437db9e0fd6f9907b4e5caa4744973212e71",
+    "sha256": "9449590bd385112c0e7bac20f828f3ffedaa815e16ae709b7a83290fdbcaf4b5"
+  },
+  "source_digest": "9449590bd385112c0e7bac20f828f3ffedaa815e16ae709b7a83290fdbcaf4b5",
+  "sources": {
+    "README.md": {
+      "sha256": "9449590bd385112c0e7bac20f828f3ffedaa815e16ae709b7a83290fdbcaf4b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →\n  ∃ I : Fin k → ℕ × ℕ,\n    (∀ i : Fin k, 0 < (I i).1 ∧ (I i).1 < (I i).2) ∧\n    (∀ i j : Fin k, i ≠ j →\n      (I i).2 + 1 < (I j).1 ∨ (I j).2 + 1 < (I i).1) ∧\n    Finset.sum Finset.univ (fun i : Fin k =>\n      Finset.sum (Finset.Icc (I i).1 (I i).2) (fun n : ℕ => (1 : ℚ) / (n : ℚ))) = 1\n)\n",
+    "state": "preparing",
+    "target_digest": "ed06df626cf4042b41041dc44215f684b763a25696dc6c851f6c9eec02f9153e"
+  },
+  "target_id": "proposition"
+}

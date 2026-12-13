@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "段数等于阈值时仍须有见证。阈值允许升到二，从而忽略零、一及任意有限个较小段数。",
+      "clause": "en-threshold",
+      "conclusion": "阈值以上包括阈值本身，每个段数均有一族实现全部条件的区间。该量词回答的是整条尾段上的存在性。",
+      "definitions": "充分大的含义是自然数序上的最终成立。整数阈值可以升到非负整数，升高后量化范围同 Lean 的自然数尾段。",
+      "dependencies": "外层使用自然数的全序。固定 Formal Conjectures 声明里的最终量词由 Filter.eventually_atTop 对应为一个阈值和其上的全称量词。",
+      "hypotheses": "唯一的外层前提是当前段数达到阈值。各区间的正性、长度和分隔都属于同一存在结论的要求。",
+      "nonvacuity": "自然数尾段无限且对每个阈值非空。任何有限列表或仅含任意大段数的稀疏子列都不足以证明此式。",
+      "quantifiers": "先存在一个统一阈值，再全称量化段数。区间族在选定段数并满足阈值之后存在，因此可以随段数变化。",
+      "scope_and_credit": "1980 年书的 for large 与 Bloom 第 289 题的 for all sufficiently large 都指尾段。Land、Tang、CLT 及 LEAP 的成果均覆盖整条尾段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的索引从零开始，题面索引从一开始。平移编号保留段数、所有异下标对和外层求和。",
+      "clause": "en-count",
+      "conclusion": "将见证函数的所有值改写为闭区间，得到恰好 k 段。反过来给题面的 k 段编号即可构造该函数。",
+      "definitions": "Fin k 恰有 k 个索引。函数值是自然数端点对，配合闭区间和分隔条件定义所列的 k 段。",
+      "dependencies": "有限索引基数来自 Lean 的 Fin 和其有限类型实例。Finset.univ 枚举所有索引，分支间无需额外选择段数。",
+      "hypotheses": "精确段数除依赖索引数外还依赖异下标分隔。每段非空，且不同下标的区间不能重叠，因此没有重复计段。",
+      "nonvacuity": "Fin 0 给空区间族，其总和为零。对正段数，分隔与非空约束使同一个区间无法占据两个索引。",
+      "quantifiers": "对每个达到统一阈值的段数，存在一个以 Fin k 为定义域的函数。端点条件、分隔和总和检查都针对这同一个函数。",
+      "scope_and_credit": "Bloom 的目标是精确的 k 段。Tang 用有限集合的极大连续分量计数，CLT 用区间有限集的基数计数，两者都可编号为 Fin k。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 b 等于 a 加一时正好两项，符合长度下界。a 等于 b、b 小于 a 及起点为零的端点对都被拒绝。",
+      "clause": "en-bounds",
+      "conclusion": "从 Lean 端点对得到题面所定义的有限正整数区间。题面每段也可取最小、最大元素还原唯一端点对。",
+      "definitions": "Finset.Icc 包含自然数的两个端点。a 至少为一且 a 小于 b，恰好给出由正整数构成且至少两项的闭区间。",
+      "dependencies": "使用 Mathlib 的自然数闭区间有限集以及有理数自然数强制转换。正起点保证除法项对应数学中的通常倒数。",
+      "hypotheses": "自然数端点和严格正起点使区间中每个分母都为正。起点严格小于终点提供非平凡段长。",
+      "nonvacuity": "闭区间至少包含 a 和 a 加一，两个不同的正分母都在内层和中。全部这些条件都必须由见证实现。",
+      "quantifiers": "在每一个段数的同一见证函数中，对全部索引逐段要求正起点和严格递增的两个端点。",
+      "scope_and_credit": "书中已经写出终点大于起点。Land 和 CLT 的起点至少二、各书面证明中的额外段长上界均可弱化为当前条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如四到五与六到七相邻，不能通过。四到五与七到八之间留出六，恰好通过分隔条件。",
+      "clause": "en-separation",
+      "conclusion": "每对不同区间彼此分隔，因而不相交、不相邻且互异。由存在遗漏整数的有序间隔也可还原 Lean 的析取。",
+      "definitions": "若第一段在左，第一段终点加一严格小于第二段起点，恰好使终点之后至少有一个未取整数。",
+      "dependencies": "自然数全序给出先后两支。固定 CLT 比较式使用 i 小于 j 的有序分隔，交换索引即可推出这里的对称析取。",
+      "hypotheses": "整数段具有非空闭区间结构。异下标条件把区间与自身比较排除在这条义务之外。",
+      "nonvacuity": "段数至少二时存在异下标对需要实际检查。重叠、仅相邻和重复在两个析取方向均不满足严格间隔。",
+      "quantifiers": "对同一见证的任意两个不同索引都检查间隔。析取允许任一段排在另一段之前，因此不依赖索引原有次序。",
+      "scope_and_credit": "Bloom 第 289 题把分隔写进题面。Kovač 的第 665 条留言提议采用此条件，其多重集证明只回答允许重复和重叠的书面版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "起点为一的非平凡区间同时含一和二，单段和至少为二分之三，已经超过一。空族的和为零。",
+      "clause": "en-sum",
+      "conclusion": "精确的有理数双重和等于一。题面把求和写在等号左边，原问把一写在左边，等式对称性给出同一约束。",
+      "definitions": "每个自然数分母先强制转为有理数，再用有理数一除以它。Finset.Icc 的两个端点均计入。",
+      "dependencies": "Mathlib 有理数和有限集求和给出精确运算。LEAP 的有理数逆元写法由一除以分母的恒等式转成同一项。",
+      "hypotheses": "起点正性保证分母没有零。两两分隔保证每个选中的分母恰来自一个区间，因此双重和也等于并集求和。",
+      "nonvacuity": "空和为零，所有实际倒数项严格为正。达到一须由见证精确实现，模一同余自身还不能给出原等式。",
+      "quantifiers": "外层遍历 Fin k 的全部索引，内层遍历每个相应闭区间中的全部自然数。总和与前述条件共用同一见证。",
+      "scope_and_credit": "1980 年书紧随原问列出总和为二的例子。当前等式要求一，Land、Tang、CLT 和 LEAP 的完整结论都达到精确的一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "段数等于阈值时仍须有见证。阈值允许升到二，从而忽略零、一及任意有限个较小段数。",
+      "clause": "zh-threshold",
+      "conclusion": "阈值以上包括阈值本身，每个段数均有一族实现全部条件的区间。该量词回答的是整条尾段上的存在性。",
+      "definitions": "充分大的含义是自然数序上的最终成立。整数阈值可以升到非负整数，升高后量化范围同 Lean 的自然数尾段。",
+      "dependencies": "外层使用自然数的全序。固定 Formal Conjectures 声明里的最终量词由 Filter.eventually_atTop 对应为一个阈值和其上的全称量词。",
+      "hypotheses": "唯一的外层前提是当前段数达到阈值。各区间的正性、长度和分隔都属于同一存在结论的要求。",
+      "nonvacuity": "自然数尾段无限且对每个阈值非空。任何有限列表或仅含任意大段数的稀疏子列都不足以证明此式。",
+      "quantifiers": "先存在一个统一阈值，再全称量化段数。区间族在选定段数并满足阈值之后存在，因此可以随段数变化。",
+      "scope_and_credit": "1980 年书的 for large 与 Bloom 第 289 题的 for all sufficiently large 都指尾段。Land、Tang、CLT 及 LEAP 的成果均覆盖整条尾段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的索引从零开始，题面索引从一开始。平移编号保留段数、所有异下标对和外层求和。",
+      "clause": "zh-count",
+      "conclusion": "将见证函数的所有值改写为闭区间，得到恰好 k 段。反过来给题面的 k 段编号即可构造该函数。",
+      "definitions": "Fin k 恰有 k 个索引。函数值是自然数端点对，配合闭区间和分隔条件定义所列的 k 段。",
+      "dependencies": "有限索引基数来自 Lean 的 Fin 和其有限类型实例。Finset.univ 枚举所有索引，分支间无需额外选择段数。",
+      "hypotheses": "精确段数除依赖索引数外还依赖异下标分隔。每段非空，且不同下标的区间不能重叠，因此没有重复计段。",
+      "nonvacuity": "Fin 0 给空区间族，其总和为零。对正段数，分隔与非空约束使同一个区间无法占据两个索引。",
+      "quantifiers": "对每个达到统一阈值的段数，存在一个以 Fin k 为定义域的函数。端点条件、分隔和总和检查都针对这同一个函数。",
+      "scope_and_credit": "Bloom 的目标是精确的 k 段。Tang 用有限集合的极大连续分量计数，CLT 用区间有限集的基数计数，两者都可编号为 Fin k。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 b 等于 a 加一时正好两项，符合长度下界。a 等于 b、b 小于 a 及起点为零的端点对都被拒绝。",
+      "clause": "zh-bounds",
+      "conclusion": "从 Lean 端点对得到题面所定义的有限正整数区间。题面每段也可取最小、最大元素还原唯一端点对。",
+      "definitions": "Finset.Icc 包含自然数的两个端点。a 至少为一且 a 小于 b，恰好给出由正整数构成且至少两项的闭区间。",
+      "dependencies": "使用 Mathlib 的自然数闭区间有限集以及有理数自然数强制转换。正起点保证除法项对应数学中的通常倒数。",
+      "hypotheses": "自然数端点和严格正起点使区间中每个分母都为正。起点严格小于终点提供非平凡段长。",
+      "nonvacuity": "闭区间至少包含 a 和 a 加一，两个不同的正分母都在内层和中。全部这些条件都必须由见证实现。",
+      "quantifiers": "在每一个段数的同一见证函数中，对全部索引逐段要求正起点和严格递增的两个端点。",
+      "scope_and_credit": "书中已经写出终点大于起点。Land 和 CLT 的起点至少二、各书面证明中的额外段长上界均可弱化为当前条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如四到五与六到七相邻，不能通过。四到五与七到八之间留出六，恰好通过分隔条件。",
+      "clause": "zh-separation",
+      "conclusion": "每对不同区间彼此分隔，因而不相交、不相邻且互异。由存在遗漏整数的有序间隔也可还原 Lean 的析取。",
+      "definitions": "若第一段在左，第一段终点加一严格小于第二段起点，恰好使终点之后至少有一个未取整数。",
+      "dependencies": "自然数全序给出先后两支。固定 CLT 比较式使用 i 小于 j 的有序分隔，交换索引即可推出这里的对称析取。",
+      "hypotheses": "整数段具有非空闭区间结构。异下标条件把区间与自身比较排除在这条义务之外。",
+      "nonvacuity": "段数至少二时存在异下标对需要实际检查。重叠、仅相邻和重复在两个析取方向均不满足严格间隔。",
+      "quantifiers": "对同一见证的任意两个不同索引都检查间隔。析取允许任一段排在另一段之前，因此不依赖索引原有次序。",
+      "scope_and_credit": "Bloom 第 289 题把分隔写进题面。Kovač 的第 665 条留言提议采用此条件，其多重集证明只回答允许重复和重叠的书面版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "起点为一的非平凡区间同时含一和二，单段和至少为二分之三，已经超过一。空族的和为零。",
+      "clause": "zh-sum",
+      "conclusion": "精确的有理数双重和等于一。题面把求和写在等号左边，原问把一写在左边，等式对称性给出同一约束。",
+      "definitions": "每个自然数分母先强制转为有理数，再用有理数一除以它。Finset.Icc 的两个端点均计入。",
+      "dependencies": "Mathlib 有理数和有限集求和给出精确运算。LEAP 的有理数逆元写法由一除以分母的恒等式转成同一项。",
+      "hypotheses": "起点正性保证分母没有零。两两分隔保证每个选中的分母恰来自一个区间，因此双重和也等于并集求和。",
+      "nonvacuity": "空和为零，所有实际倒数项严格为正。达到一须由见证精确实现，模一同余自身还不能给出原等式。",
+      "quantifiers": "外层遍历 Fin k 的全部索引，内层遍历每个相应闭区间中的全部自然数。总和与前述条件共用同一见证。",
+      "scope_and_credit": "1980 年书紧随原问列出总和为二的例子。当前等式要求一，Land、Tang、CLT 和 LEAP 的完整结论都达到精确的一。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5906caa5b934e0608adf68d9721f9638a071f877c763e1b3b28d8d9608bddfbd",
+  "repository": "lean4human/L4H-20261213-210148-6FD2-RepresentOneBySeparatedHarmonicSums",
+  "reviewer_operation": "site-review-Lx96lVNnHJew_Gg09t-XDKzzJyFizQgv1Em6PY6nsfY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对了 1980 年著作印刷页 34 和 Bloom 第 289 题的冻结网页。书中为充分大段数写出由非平凡闭区间构成的等式，Bloom 加入互异、不重叠及不相邻。冻结稿明确采用 Bloom 的加强版。该版主问题只问真假，无要求计算最小阈值或分类全部解。令段数先达同一阈值，再取以 Fin k 编号的正端点闭区间，异下标严格分离与两层有理数求和一一保留。对该闭合命题给肯定证明或否定证明即回答该版原问。两种语言的题面和假设都逐字与管理回读相符，并在指定 KaTeX 中分别渲染题面四处、假设八处。",
+  "source_digest": "9449590bd385112c0e7bac20f828f3ffedaa815e16ae709b7a83290fdbcaf4b5",
+  "target_id": "proposition"
+}
